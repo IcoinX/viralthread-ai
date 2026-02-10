@@ -1,0 +1,156 @@
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+export type Database = {
+  public: {
+    Tables: {
+      users: {
+        Row: {
+          id: string;
+          email: string;
+          full_name: string | null;
+          avatar_url: string | null;
+          subscription_tier: "free" | "pro" | "agency";
+          stripe_customer_id: string | null;
+          stripe_subscription_id: string | null;
+          threads_used_this_month: number;
+          threads_reset_date: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          email: string;
+          full_name?: string | null;
+          avatar_url?: string | null;
+          subscription_tier?: "free" | "pro" | "agency";
+          stripe_customer_id?: string | null;
+          stripe_subscription_id?: string | null;
+          threads_used_this_month?: number;
+          threads_reset_date?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          email?: string;
+          full_name?: string | null;
+          avatar_url?: string | null;
+          subscription_tier?: "free" | "pro" | "agency";
+          stripe_customer_id?: string | null;
+          stripe_subscription_id?: string | null;
+          threads_used_this_month?: number;
+          threads_reset_date?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      threads: {
+        Row: {
+          id: string;
+          user_id: string;
+          topic: string;
+          platform: "twitter" | "moltbook" | "both";
+          tone: string;
+          thread_count: number;
+          content: string[];
+          hooks: string[];
+          status: "draft" | "scheduled" | "published" | "failed";
+          scheduled_for: string | null;
+          published_at: string | null;
+          analytics: {
+            impressions: number;
+            likes: number;
+            replies: number;
+            reposts: number;
+          } | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          topic: string;
+          platform: "twitter" | "moltbook" | "both";
+          tone: string;
+          thread_count: number;
+          content: string[];
+          hooks: string[];
+          status?: "draft" | "scheduled" | "published" | "failed";
+          scheduled_for?: string | null;
+          published_at?: string | null;
+          analytics?: {
+            impressions: number;
+            likes: number;
+            replies: number;
+            reposts: number;
+          } | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      templates: {
+        Row: {
+          id: string;
+          user_id: string | null;
+          name: string;
+          description: string;
+          category: string;
+          structure: {
+            hook_template: string;
+            body_template: string;
+            cta_template: string;
+          };
+          is_public: boolean;
+          usage_count: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          name: string;
+          description: string;
+          category: string;
+          structure: {
+            hook_template: string;
+            body_template: string;
+            cta_template: string;
+          };
+          is_public?: boolean;
+          usage_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      scheduled_posts: {
+        Row: {
+          id: string;
+          user_id: string;
+          thread_id: string;
+          platform: "twitter" | "moltbook" | "both";
+          scheduled_for: string;
+          status: "pending" | "processing" | "completed" | "failed";
+          error_message: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          thread_id: string;
+          platform: "twitter" | "moltbook" | "both";
+          scheduled_for: string;
+          status?: "pending" | "processing" | "completed" | "failed";
+          error_message?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+    };
+  };
+};
